@@ -1,0 +1,24 @@
+if status is-interactive
+    # Commands to run in interactive sessions can go here
+    zoxide init fish | source
+    source (goenv init -|psub)
+
+    # Customs abbr
+    abbr --add 'gc' 'cz c'
+    abbr --add 'gco' 'git checkout'
+    abbr --add 'gbr' 'git branch'
+    abbr --add 'gs' 'git status'
+    abbr --add 'gpu' 'git push'
+    abbr --add 'gpl' 'git pull'
+    abbr --add 'ga' 'git add .'
+    abbr --add 'll' 'ls -la'
+    abbr --add 'pcu' 'podman-compose up -d'
+    abbr --add 'pcd' 'podman-compose down'
+
+    # GPG
+    GPG_TTY=(tty)
+end
+
+
+# Created by `pipx` on 2024-10-26 18:11:44
+set PATH $PATH /home/alexandre/.local/bin

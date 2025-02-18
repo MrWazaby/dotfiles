@@ -1,0 +1,8 @@
+# This is Git's per-user configuration file.
+[user]
+# Please adapt and uncomment the following lines:
+name = Alexandre Martin
+email = dev@martin.pm
+	signingkey = D6E1CD0BCF5407A2E7C5582996494EE504D2EFBC
+[commit]
+	gpgsign = true
