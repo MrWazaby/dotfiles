@@ -16,7 +16,7 @@ if status is-interactive
     abbr --add 'pcd' 'podman-compose down'
 
     # GPG
-    GPG_TTY=(tty)
+    set -x GPG_TTY (tty)
 end
 
 
