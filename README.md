@@ -6,7 +6,7 @@ My personal dotfiles
 
 Install pinentry-curses:
 ```
-sudo apt install pinentry-curses
+sudo apt install pinentry-curses ripgrep fd-find
 ```
 
 Install [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads)  
