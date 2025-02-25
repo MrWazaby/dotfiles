@@ -27,6 +27,6 @@ Plug('akinsho/bufferline.nvim')
 Plug('liuchengxu/vim-which-key')
 
 -- Computer specific plugins 
-Plug('rmehri01/onenord.nvim') -- https://github.com/rmehri01/onenord.nvim/issues/50
+Plug('rmehri01/onenord.nvim')
 
 vim.call('plug#end')

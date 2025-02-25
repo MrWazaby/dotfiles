@@ -13,9 +13,9 @@ vim.g.mapleader = " "
 
 -- Hint: see `:h vim.map.set()`
 -- Better window navigation
-vim.keymap.set('n', '<C-Up>', '<C-w>h', opts)
+vim.keymap.set('n', '<C-Up>', '<C-w>k', opts)
 vim.keymap.set('n', '<C-Down>', '<C-w>j', opts)
-vim.keymap.set('n', '<C-Left>', '<C-w>k', opts)
+vim.keymap.set('n', '<C-Left>', '<C-w>h', opts)
 vim.keymap.set('n', '<C-Right>', '<C-w>l', opts)
 
 -- Resize with arrows
@@ -36,10 +36,19 @@ vim.keymap.set('v', '>', '>gv', opts)
 -----------------
 -- Leader fnct --
 -----------------
+-- Help
 vim.keymap.set('n', '<leader>', ':WhichKey \'<Space>\'<CR>', {})
+-- Telescope
 vim.keymap.set('n', '<leader>ff', ':Telescope find_files<CR>', {})
 vim.keymap.set('n', '<leader>fg', ':Telescope live_grep<CR>', {})
 vim.keymap.set('n', '<leader>fb', ':Telescope buffers<CR>', {})
+-- Windows
 vim.keymap.set('n', '<leader>wh', '<C-w>s', opts)
 vim.keymap.set('n', '<leader>wv', '<C-w>v', opts)
-
+vim.keymap.set('n', '<leader>wh', '<C-w>s', opts)
+-- Git
+vim.keymap.set('n', '<leader>gn', ':Gitsigns nav_hunk next<CR>', opts)
+vim.keymap.set('n', '<leader>gp', ':Gitsigns nav_hunk prev<CR>', opts)
+vim.keymap.set('n', '<leader>gr', ':Gitsigns reset_hunk<CR>', opts)
+vim.keymap.set('n', '<leader>gd', ':Gitsigns preview_hunk_inline<CR>', opts)
+vim.keymap.set('n', '<leader>gb', ':Gitsigns blame_line<CR>', opts)
