@@ -37,11 +37,11 @@ vim.keymap.set('v', '>', '>gv', opts)
 -- Leader fnct --
 -----------------
 -- Help
-vim.keymap.set('n', '<leader>', ':WhichKey \'<Space>\'<CR>', {})
+vim.keymap.set('n', '<leader>', ':WhichKey \'<Space>\'<CR>', opts)
 -- Telescope
-vim.keymap.set('n', '<leader>ff', ':Telescope find_files<CR>', {})
-vim.keymap.set('n', '<leader>fg', ':Telescope live_grep<CR>', {})
-vim.keymap.set('n', '<leader>fb', ':Telescope buffers<CR>', {})
+vim.keymap.set('n', '<leader>ff', ':Telescope find_files<CR>', opts)
+vim.keymap.set('n', '<leader>fg', ':Telescope live_grep<CR>', opts)
+vim.keymap.set('n', '<leader>fb', ':Telescope buffers<CR>', opts)
 -- Windows
 vim.keymap.set('n', '<leader>wh', '<C-w>s', opts)
 vim.keymap.set('n', '<leader>wv', '<C-w>v', opts)

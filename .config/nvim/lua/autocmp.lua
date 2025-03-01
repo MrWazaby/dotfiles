@@ -58,3 +58,12 @@ capabilities = capabilities
 require('lspconfig')['terraformls'].setup {
 capabilities = capabilities
 }
+require('lspconfig')['html'].setup {
+capabilities = capabilities
+}
+require('lspconfig')['cssls'].setup {
+capabilities = capabilities
+}
+require('lspconfig')['eslint'].setup {
+capabilities = capabilities
+}
