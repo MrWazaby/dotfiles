@@ -70,3 +70,6 @@ capabilities = capabilities
 require('lspconfig')['pylsp'].setup {
 capabilities = capabilities
 }
+require('lspconfig')['ansiblels'].setup {
+capabilities = capabilities
+}

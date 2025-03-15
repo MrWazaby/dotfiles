@@ -1,3 +1,6 @@
+set GOENV_ROOT $HOME/.goenv
+set PATH $PATH $GOENV_ROOT/bin
+
 if status is-interactive
     # Commands to run in interactive sessions can go here
     zoxide init fish | source
@@ -19,6 +22,5 @@ if status is-interactive
     set -x GPG_TTY (tty)
 end
 
-
-# Created by `pipx` on 2024-10-26 18:11:44
 set PATH $PATH /home/alexandre/.local/bin
+pyenv init - fish | source
