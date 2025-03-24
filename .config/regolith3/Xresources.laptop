@@ -1,9 +1,0 @@
-regolith.look.path: /usr/share/regolith-look/default
-regolith.wallpaper.file: /usr/share/backgrounds/debianpaper.png
-regolith.wallpaper.options: zoom
-gtk.icon_theme_name: Adwaita
-
-Xft.dpi: 170
-Xcursor.size: 50
-
-wm.program.lock: /usr/bin/i3lock -c "#2F2F2F"

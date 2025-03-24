@@ -1,0 +1,6 @@
+[submodule "scripts/catppuccin/gnome-terminal"]
+	path = scripts/catppuccin/gnome-terminal
+	url = https://github.com/catppuccin/gnome-terminal.git
+[submodule "scripts/catppuccin/papirus-folders"]
+	path = scripts/catppuccin/papirus-folders
+	url = https://github.com/catppuccin/papirus-folders.git

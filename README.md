@@ -2,11 +2,11 @@
 
 My personal dotfiles
 
-## Requirements
+## Gnome configuration
 
-Install pinentry-curses:
+Install packages:
 ```
-sudo apt install pinentry-curses ripgrep fd-find
+sudo apt install pinentry-curses ripgrep fd-find papirus-icon-theme
 ```
 
 Install [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads)  
@@ -16,3 +16,17 @@ Install vim-plug:
 sh -c 'curl -fLo "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/site/autoload/plug.vim --create-dirs \
        https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
 ```
+
+Execute catppuccin themes:
+```
+python scripts/catppuccin/gnome-terminal/install.py
+# Then set the theme font to JetBrainsMono Nerd Font
+sudo cp -r scripts/catppuccin/papirus-folders/src/* /usr/share/icons/Papirus
+mkdir -p ~/.local/share/themes
+cp -r scripts/catppuccin/gtk/* ~/.local/share/themes
+sudo flatpak override --env=GTK_THEME="catppuccin-frappe-blue-standard+default"
+```
+
+Joplin:  
+You need the Rich Markdown Plugin and need to enable extra CSS options by going into Options -> Rich Markdown -> Add additional CSS classes for enhanced customization.  
+Enable the dark theme from Appearance to use the theme

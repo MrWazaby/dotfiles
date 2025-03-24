@@ -1,5 +1,5 @@
 -- define the colorscheme here
-local colorscheme = 'onenord'
+local colorscheme = 'catppuccin-frappe'
 
 local is_ok, _ = pcall(vim.cmd, "colorscheme " .. colorscheme)
 if not is_ok then

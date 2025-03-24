@@ -27,6 +27,6 @@ Plug('akinsho/bufferline.nvim')
 Plug('liuchengxu/vim-which-key')
 
 -- Computer specific plugins 
-Plug('rmehri01/onenord.nvim')
+Plug('catppuccin/nvim', { ['as'] = 'catppuccin' })
 
 vim.call('plug#end')
