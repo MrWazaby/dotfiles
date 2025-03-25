@@ -172,3 +172,5 @@ bar swaybar_command waybar
 
 include /etc/sway/config.d/*
 
+# Execs 
+exec wlsunset -l 48.8 -L 2.3
