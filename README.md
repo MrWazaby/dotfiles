@@ -30,3 +30,10 @@ sudo flatpak override --env=GTK_THEME="catppuccin-frappe-blue-standard+default"
 Joplin:  
 You need the Rich Markdown Plugin and need to enable extra CSS options by going into Options -> Rich Markdown -> Add additional CSS classes for enhanced customization.  
 Enable the dark theme from Appearance to use the theme
+
+## Sway configuration
+
+Install packages :
+```
+sudo apt install sway wlsunset dunst wofi swaylock swaybg flameshot waybar brightnessctl wdisplays wl-clipboard
+```
