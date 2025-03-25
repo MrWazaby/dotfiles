@@ -12,7 +12,7 @@ set $term gnome-terminal
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
-set $menu dmenu_path | dmenu | xargs swaymsg exec --
+set $menu wofi --show run --allow-images
 
 include /etc/sway/config-vars.d/*
 include catppuccin-frappe
@@ -20,7 +20,7 @@ include catppuccin-frappe
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+output * bg ~/.config/sway/bg.png fill
 
 ### Key bindings
 #

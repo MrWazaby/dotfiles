@@ -35,5 +35,5 @@ Enable the dark theme from Appearance to use the theme
 
 Install packages :
 ```
-sudo apt install sway wlsunset dunst wofi swaylock swaybg flameshot waybar brightnessctl wdisplays wl-clipboard
+sudo apt install sway wlsunset dunst wofi swaylock flameshot waybar brightnessctl wdisplays wl-clipboard
 ```
