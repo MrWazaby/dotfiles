@@ -24,13 +24,18 @@
   padding: 0.4rem;
 }
 
-#workspaces button.active {
+#workspaces button.focused {
   color: @sky;
   border-radius: 1rem;
 }
 
 #workspaces button:hover {
   color: @sapphire;
+  border-radius: 1rem;
+}
+
+#workspaces button.urgent {
+  color: @red;
   border-radius: 1rem;
 }
 
@@ -92,7 +97,7 @@
 #bluetooth {
     margin-right: 1rem;
     border-radius: 0px 1rem 1rem 0px;
-    color: @red;
+    color: @lavender;
 }
 
 #tray {

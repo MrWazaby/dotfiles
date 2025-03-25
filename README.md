@@ -37,3 +37,8 @@ Install packages :
 ```
 sudo apt install sway wlsunset dunst wofi swaylock flameshot waybar brightnessctl wdisplays wl-clipboard
 ```
+
+Fix gnome buttons :
+```
+gsettings set org.gnome.desktop.wm.preferences button-layout ""
+```
