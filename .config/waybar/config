@@ -3,7 +3,7 @@
     "position": "top", // Waybar position (top|bottom|left|right)
     "modules-left": ["sway/workspaces"],
     "modules-center": ["sway/window"],
-    "modules-right": ["pulseaudio", "backlight", "battery", "clock", "tray", "network", "bluetooth"],
+    "modules-right": ["pulseaudio", "backlight", "battery", "clock", "tray", "privacy"],
     "sway/workspaces": {
          "disable-scroll": true,
          "sort-by-name": true,
@@ -63,22 +63,4 @@
         },
         "on-click": "pavucontrol"
     },
-    "bluetooth": {
-        "format": "",
-        "format-disabled": "",
-        "tooltip-format": "{controller_alias}\t{controller_address}",
-        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
-    },
-    "network": {
-        "format": "{ifname}",
-        "format-wifi": "{essid} ",
-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
-        "format-disconnected": "", //An empty format will hide the module.
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-        "tooltip-format-ethernet": "{ifname} ",
-        "tooltip-format-disconnected": "Disconnected",
-        "max-length": 50
-    }
 }

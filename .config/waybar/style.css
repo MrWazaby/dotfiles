@@ -44,9 +44,7 @@
 #backlight,
 #clock,
 #battery,
-#pulseaudio,
-#network,
-#bluetooth {
+#pulseaudio {
   background-color: @surface0;
   padding: 0.5rem 1rem;
   margin: 5px 0;
@@ -87,17 +85,6 @@
 #window {
   color: @mauve;
   border-radius: 1rem;
-}
-
-#network {
-    border-radius: 1rem 0px 0px 1rem;
-    color: @lavender;
-}
-
-#bluetooth {
-    margin-right: 1rem;
-    border-radius: 0px 1rem 1rem 0px;
-    color: @lavender;
 }
 
 #tray {
