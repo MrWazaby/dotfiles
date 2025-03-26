@@ -169,6 +169,9 @@ include /etc/sway/config.d/*
 
 # Execs
 exec wlsunset -l 48.8 -L 2.3
+exec "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+exec nm-applet --indicator
+exec blueman-applet
 
 # Apps shortcuts 
 bindsym $mod+d exec wdisplays
