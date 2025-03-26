@@ -46,13 +46,9 @@ output * bg ~/.config/sway/bg.png fill
     bindsym $mod+Shift+c reload
 
     # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
-    # Reboot
-    bindsym $mod+Shift+b exec swaynag -t warning -m 'You pressed the reboot shortcut. Do you really want to reboot?' -B 'Yes, reboot' 'systemctl reboot'
-    # Poweroff
-    bindsym $mod+Shift+p exec swaynag -t warning -m 'You pressed the poweroff shortcut. Do you really want to poweroff?' -B 'Yes, poweroff' 'systemctl poweroff'
-    # Suspend
-    bindsym $mod+Shift+s exec swaynag -t warning -m 'You pressed the suspend shortcut. Do you really want to suspend?' -B 'Yes, suspend' 'systemctl suspend'
+    bindsym $mod+Shift+p exec ~/.config/sway/power-menu.sh
+    bindsym $mod+Escape exec swaylock -f -c 303446
+
 #
 # Moving around:
 #
@@ -169,8 +165,14 @@ client.background        $base
 #
 # Read `man 5 sway-bar` for more information about this section.
 bar swaybar_command waybar
-
 include /etc/sway/config.d/*
 
-# Execs 
+# Execs
 exec wlsunset -l 48.8 -L 2.3
+
+# Apps shortcuts 
+bindsym $mod+d exec wdisplays
+bindsym $mod+Shift+Return exec firefox
+bindsym $mod+Shift+n exec nautilus
+bindsym Print exec grimshot save screen
+bindsym $mod+i exec grimshot save area
