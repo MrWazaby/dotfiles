@@ -4,6 +4,7 @@ separator_color= frame
 highlight = "#8caaee"
 icon_theme = Papirus
 enable_recursive_icon_lookup = true
+offset = "20x40"
 
 [urgency_low]
 background = "#303446"
