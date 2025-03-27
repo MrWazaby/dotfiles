@@ -24,3 +24,5 @@ end
 
 set PATH $PATH /home/alexandre/.local/bin
 pyenv init - fish | source
+
+fish_ssh_agent
