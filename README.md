@@ -24,6 +24,7 @@ python scripts/catppuccin/gnome-terminal/install.py
 sudo cp -r scripts/catppuccin/papirus-folders/src/* /usr/share/icons/Papirus
 mkdir -p ~/.local/share/themes
 cp -r scripts/catppuccin/gtk/* ~/.local/share/themes
+cp -r /usr/share/icons/Adwaita/ ~/.icons/Adwaita
 sudo flatpak override --env=GTK_THEME=catppuccin-frappe-blue-standard+default
 sudo flatpak override --filesystem=$HOME/.themes
 sudo flatpak override --filesystem=$HOME/.icons
