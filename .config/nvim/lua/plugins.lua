@@ -25,6 +25,7 @@ Plug('windwp/nvim-autopairs')
 Plug('kyazdani42/nvim-web-devicons')
 Plug('akinsho/bufferline.nvim')
 Plug('liuchengxu/vim-which-key')
+Plug('github/copilot.vim')
 
 -- Computer specific plugins 
 Plug('catppuccin/nvim', { ['as'] = 'catppuccin' })
