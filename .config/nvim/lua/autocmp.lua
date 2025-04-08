@@ -73,3 +73,6 @@ capabilities = capabilities
 require('lspconfig')['ansiblels'].setup {
 capabilities = capabilities
 }
+require('lspconfig')['volar'].setup {
+capabilities = capabilities
+}
