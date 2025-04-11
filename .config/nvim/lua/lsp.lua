@@ -14,6 +14,14 @@ require('mason-lspconfig').setup({
     ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', 'volar' },
 })
 
+require('nvim-treesitter.configs').setup {
+    ensure_installed = { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue" },
+    highlight = {
+        enable = true,
+        additional_vim_regex_highlighting = false,
+    },
+}
+
 -- Ansible detection
 vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
   pattern = "*/playbooks/*.yml",
