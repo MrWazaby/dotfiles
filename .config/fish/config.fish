@@ -26,3 +26,6 @@ set PATH $PATH /home/alexandre/.local/bin
 pyenv init - fish | source
 
 fish_ssh_agent
+
+set PATH $HOME/bin $PATH
+set DOCKER_HOST unix:///run/user/(id -u)/docker.sock
