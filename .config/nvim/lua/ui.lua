@@ -13,8 +13,27 @@ require('lualine').setup{
     }
 }
 
+-- Autoindent setup 
+require("guess-indent").setup{
+    auto_cmd = true,
+    filetype_exclude = { "netrw", "netrwSettings", "netrwFileTree", "netrwHelp" },
+    buftype_exclude = { "terminal", "nofile" },
+    indent = {
+        default = 4,
+        tab = 4,
+        python = 4,
+        javascript = 2,
+        typescript = 2,
+        html = 2,
+        css = 2,
+        json = 2,
+        yaml = 2
+    }
+}
+
 -- Others
 require('gitsigns').setup()
 require('nvim-autopairs').setup()
 require('bufferline').setup{}
 require("ibl").setup()
+

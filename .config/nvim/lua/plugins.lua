@@ -27,6 +27,7 @@ Plug('akinsho/bufferline.nvim')
 Plug('liuchengxu/vim-which-key')
 Plug('github/copilot.vim')
 Plug('nvim-treesitter/nvim-treesitter', { ['do'] = ':TSUpdate' })
+Plug('NMAC427/guess-indent.nvim')
 
 -- Computer specific plugins 
 Plug('catppuccin/nvim', { ['as'] = 'catppuccin' })
