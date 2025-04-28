@@ -15,7 +15,7 @@ require('mason-lspconfig').setup({
 })
 
 require('nvim-treesitter.configs').setup {
-    ensure_installed = { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue" },
+    ensure_installed = { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue", "terraform"},
     highlight = {
         enable = true,
         additional_vim_regex_highlighting = false,
