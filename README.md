@@ -2,6 +2,13 @@
 
 My personal dotfiles
 
+## Pre-requisites
+
+Install all the submodules:
+```
+git submodule update --init --recursive
+```
+
 ## Gnome configuration
 
 Install packages:
@@ -9,7 +16,8 @@ Install packages:
 sudo apt install pinentry-curses ripgrep fd-find papirus-icon-theme
 ```
 
-Install [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads)  
+Install [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads) and set it as the default font in Gnome Terminal.
+You need to install the `JetBrainsMonoNerdFont-Regular.ttf`.
 
 Install vim-plug:
 ```
