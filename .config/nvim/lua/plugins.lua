@@ -28,6 +28,7 @@ Plug('liuchengxu/vim-which-key')
 Plug('github/copilot.vim')
 Plug('nvim-treesitter/nvim-treesitter', { ['do'] = ':TSUpdate' })
 Plug('NMAC427/guess-indent.nvim')
+Plug('numToStr/Comment.nvim')
 
 -- Computer specific plugins 
 Plug('catppuccin/nvim', { ['as'] = 'catppuccin' })
