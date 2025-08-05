@@ -33,9 +33,13 @@ sudo cp -r scripts/catppuccin/papirus-folders/src/* /usr/share/icons/Papirus
 mkdir -p ~/.local/share/themes
 cp -r scripts/catppuccin/gtk/* ~/.local/share/themes
 cp -r /usr/share/icons/Adwaita/ ~/.icons/Adwaita
-sudo flatpak override --env=GTK_THEME=catppuccin-frappe-blue-standard+default
-sudo flatpak override --filesystem=$HOME/.themes
-sudo flatpak override --filesystem=$HOME/.icons
+flatpak install org.gtk.Gtk3theme.Adwaita-dark
+```
+
+And set the theme in Gnome Tweaks and flatseal:
+```
+ICON_THEME=Adwaita
+GTK_THEME=Adwaita-dark
 ```
 
 Joplin:  
