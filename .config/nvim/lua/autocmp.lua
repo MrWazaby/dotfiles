@@ -31,7 +31,7 @@ sources = cmp.config.sources({
 cmp.setup.cmdline({ '/', '?' }, {
 mapping = cmp.mapping.preset.cmdline(),
 sources = {
-  { name = 'buffer' }
+{ name = 'buffer' }
 }
 })
 
@@ -45,34 +45,3 @@ sources = cmp.config.sources({
 }),
 matching = { disallow_symbol_nonprefix_matching = false }
 })
-
--- Set up lspconfig.
-local capabilities = require('cmp_nvim_lsp').default_capabilities()
--- Replace <YOUR_LSP_SERVER> with each lsp server you've enabled.
-require('lspconfig')['bashls'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['lua_ls'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['terraformls'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['html'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['cssls'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['eslint'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['pylsp'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['ansiblels'].setup {
-capabilities = capabilities
-}
-require('lspconfig')['volar'].setup {
-capabilities = capabilities
-}
