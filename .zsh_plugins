@@ -1,0 +1,19 @@
+# Syntax highlighting and suggestions
+zsh-users/zsh-syntax-highlighting
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-completions
+
+# Theme
+jackharrisonsherlock/common
+
+# Git plugins
+ohmyzsh/ohmyzsh path:plugins/git
+ohmyzsh/ohmyzsh path:plugins/gitfast
+
+# Other useful plugins
+ohmyzsh/ohmyzsh path:plugins/sudo
+ohmyzsh/ohmyzsh path:plugins/command-not-found
+gko/ssh-connect
+
+# K8S
+# superbrothers/zsh-kubectl-prompt
