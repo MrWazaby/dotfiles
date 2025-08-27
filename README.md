@@ -57,3 +57,9 @@ Fix gnome buttons :
 ```
 gsettings set org.gnome.desktop.wm.preferences button-layout ""
 ```
+
+## Zsh configuration
+Install packages: 
+```
+apt install zsh zsh-antidote command-not-found xclip
+```
