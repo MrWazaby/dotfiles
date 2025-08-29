@@ -43,9 +43,8 @@ vim.keymap.set('n', '<leader>ff', ':Telescope find_files<CR>', opts)
 vim.keymap.set('n', '<leader>fg', ':Telescope live_grep<CR>', opts)
 vim.keymap.set('n', '<leader>fb', ':Telescope buffers<CR>', opts)
 -- Windows
-vim.keymap.set('n', '<leader>wh', '<C-w>s', opts)
+vim.keymap.set('n', '<leader>wvv', '<C-w>s', opts)
 vim.keymap.set('n', '<leader>wv', '<C-w>v', opts)
-vim.keymap.set('n', '<leader>wh', '<C-w>s', opts)
 -- Git
 vim.keymap.set('n', '<leader>gn', ':Gitsigns nav_hunk next<CR>', opts)
 vim.keymap.set('n', '<leader>gp', ':Gitsigns nav_hunk prev<CR>', opts)

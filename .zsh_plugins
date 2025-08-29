@@ -14,7 +14,8 @@ ohmyzsh/ohmyzsh path:plugins/git-prompt
 # Other useful plugins
 ohmyzsh/ohmyzsh path:plugins/sudo
 ohmyzsh/ohmyzsh path:plugins/command-not-found
+ohmyzsh/ohmyzsh path:plugins/ssh-agent
 gko/ssh-connect
 
 # K8S
-# superbrothers/zsh-kubectl-prompt
+superbrothers/zsh-kubectl-prompt

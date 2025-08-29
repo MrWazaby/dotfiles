@@ -45,3 +45,11 @@ sources = cmp.config.sources({
 }),
 matching = { disallow_symbol_nonprefix_matching = false }
 })
+
+-- Custom copilot completion on markdown
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.api.nvim_buf_set_keymap(0, "i", "<C-J>", 'copilot#Accept("<CR>")', { expr = true, silent = true })
+  end,
+})
