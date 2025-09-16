@@ -1,0 +1,24 @@
+#!/bin/bash
+
+set -e
+
+echo "==== Updating APT packages ===="
+sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+
+echo -e "\n==== Updating Flatpak packages ===="
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak update -y
+else
+    echo "Flatpak is not installed. Skipping Flatpak update."
+fi
+
+echo -e "\n==== Updating Firmware (fwupd) ===="
+if command -v fwupdmgr >/dev/null 2>&1; then
+    sudo fwupdmgr refresh
+    sudo fwupdmgr get-updates
+    sudo fwupdmgr update -y
+else
+    echo "fwupdmgr (fwupd) is not installed. Skipping firmware update."
+fi
+
+echo -e "\n==== All updates completed! ===="
