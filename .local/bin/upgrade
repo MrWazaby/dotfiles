@@ -14,9 +14,9 @@ fi
 
 echo -e "\n==== Updating Firmware (fwupd) ===="
 if command -v fwupdmgr >/dev/null 2>&1; then
-    sudo fwupdmgr refresh
-    sudo fwupdmgr get-updates
-    sudo fwupdmgr update -y
+    sudo fwupdmgr refresh --force || true
+    sudo fwupdmgr get-updates || true
+    sudo fwupdmgr update -y || true
 else
     echo "fwupdmgr (fwupd) is not installed. Skipping firmware update."
 fi
