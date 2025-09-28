@@ -52,6 +52,13 @@ SAVEHIST=10000
 setopt appendhistory
 setopt sharehistory
 setopt incappendhistory
+fzf-history-widget() {
+  local selected
+  selected=$(fc -l 1 | awk '{$1=""; print substr($0,2)}' | fzf --height 40% --reverse --tac) && LBUFFER=$selected
+  zle redisplay
+}
+zle     -N   fzf-history-widget
+bindkey '^R' fzf-history-widget
 
 # Set theme
 ZSH_THEME="common"
