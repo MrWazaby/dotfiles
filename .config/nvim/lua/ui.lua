@@ -37,3 +37,4 @@ require('nvim-autopairs').setup()
 require('bufferline').setup{}
 require("ibl").setup()
 require('Comment').setup()
+require('codecompanion').setup()
