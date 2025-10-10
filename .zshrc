@@ -54,7 +54,11 @@ setopt sharehistory
 setopt incappendhistory
 fzf-history-widget() {
   local selected
-  selected=$(fc -l 1 | awk '{$1=""; print substr($0,2)}' | fzf --height 40% --reverse --tac) && LBUFFER=$selected
+  selected=$(fc -l 1 | awk '{$1=""; print substr($0,2)}' | fzf --height 40% --reverse --tac)
+  if [[ -n $selected ]]; then
+    # Replace literal \n with real newlines
+    LBUFFER+=$(printf "%s" "$selected" | sed 's/\\n/\n/g')
+  fi
   zle redisplay
 }
 zle     -N   fzf-history-widget
