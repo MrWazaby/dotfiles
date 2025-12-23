@@ -1,6 +1,4 @@
 # Path configuration
-export GOENV_ROOT="$HOME/.goenv"
-export PATH="$PATH:$GOENV_ROOT/bin"
 export PATH="$PATH:$HOME/.local/bin"
 export PATH="$HOME/bin:$PATH"
 export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
@@ -25,16 +23,6 @@ if command -v zoxide > /dev/null; then
   eval "$(zoxide init zsh)"
 fi
 
-# Initialize goenv
-if command -v goenv > /dev/null; then
-  eval "$(goenv init -)"
-fi
-
-# Initialize pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
-
 # GPG configuration
 export GPG_TTY=$(tty)
 
@@ -42,8 +30,7 @@ export GPG_TTY=$(tty)
 alias gc='cz c'
 alias ls='ls --color'
 alias ll='ls -la'
-alias pcu='podman-compose up -d'
-alias pcd='podman-compose down'
+alias v='nvim'
 
 # History configuration
 HISTFILE=~/.zsh_history
@@ -66,6 +53,16 @@ bindkey '^R' fzf-history-widget
 
 # Set theme
 ZSH_THEME="common"
+
+### set PATH so it includes user's nix bin if it exists
+if [ -d "$HOME/.nix-profile/bin" ] ; then
+    PATH="$HOME/.nix-profile/bin:$PATH"
+fi
+
+### set XDG_DATA_DIR so it includes user's nix share if it exists
+if [ -d "$HOME/.nix-profile/share" ] ; then
+    XDG_DATA_DIRS="$HOME/.nix-profile/share:$XDG_DATA_DIRS"
+fi
 
 # Source the local sub zshrc file if it exists
 if [ -f "$HOME/.zshrc.local" ]; then

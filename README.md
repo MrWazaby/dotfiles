@@ -63,3 +63,18 @@ Install packages:
 ```
 apt install zsh zsh-antidote command-not-found xclip
 ```
+
+## Nixpkgs configuration
+```
+sudo apt install nix-setup-systemd
+sudo usermod -aG nix-users $(whoami)
+# reboot now
+nix-channel --add https://nixos.org/channels/nixpkgs-unstable nixpkgs && \
+nix-channel --update
+```
+
+And then install some needed packages:
+```
+nix-env -iA nixpkgs.neovim
+nix-env -iA nixpkgs.tree-sitter
+```
