@@ -14,41 +14,83 @@ require('mason-lspconfig').setup({
     ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', "vtsls", "vue_ls" },
 })
 
-require('nvim-treesitter.configs').setup {
-    ensure_installed = { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue", "terraform"},
-    highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = false,
-    },
+require('nvim-treesitter').setup {
+  -- Directory to install parsers and queries to (prepended to `runtimepath` to have priority)
+  install_dir = vim.fn.stdpath('data') .. '/site'
 }
+
+require('nvim-treesitter').install { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue", "terraform"}
 
 -- Generic configuration for LSP servers
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
--- Replace <YOUR_LSP_SERVER> with each lsp server you've enabled.
-require('lspconfig')['bashls'].setup {
-capabilities = capabilities
+
+-- Define LSP configurations
+vim.lsp.config.bashls = {
+  cmd = { 'bash-language-server', 'start' },
+  filetypes = { 'sh' },
+  root_markers = { '. git' },
+  capabilities = capabilities,
 }
-require('lspconfig')['lua_ls'].setup {
-capabilities = capabilities
+
+vim.lsp.config. lua_ls = {
+  cmd = { 'lua-language-server' },
+  filetypes = { 'lua' },
+  root_markers = { '. git', '. luarc.json', '.luacheckrc' },
+  capabilities = capabilities,
+  settings = {
+    Lua = {
+      runtime = { version = 'LuaJIT' },
+      diagnostics = { globals = { 'vim' } },
+      workspace = { library = vim.api.nvim_get_runtime_file('', true) },
+      telemetry = { enable = false },
+    },
+  },
 }
-require('lspconfig')['terraformls'].setup {
-capabilities = capabilities
+
+vim.lsp.config. terraformls = {
+  cmd = { 'terraform-ls', 'serve' },
+  filetypes = { 'terraform', 'tf' },
+  root_markers = { '. terraform', '. git' },
+  capabilities = capabilities,
 }
-require('lspconfig')['html'].setup {
-capabilities = capabilities
+
+vim.lsp.config.html = {
+  cmd = { 'vscode-html-language-server', '--stdio' },
+  filetypes = { 'html' },
+  root_markers = { '.git', 'package.json' },
+  capabilities = capabilities,
 }
-require('lspconfig')['cssls'].setup {
-capabilities = capabilities
+
+vim.lsp.config.cssls = {
+  cmd = { 'vscode-css-language-server', '--stdio' },
+  filetypes = { 'css', 'scss', 'less' },
+  root_markers = { '.git', 'package. json' },
+  capabilities = capabilities,
 }
-require('lspconfig')['eslint'].setup {
-capabilities = capabilities
+
+vim.lsp.config.eslint = {
+  cmd = { 'vscode-eslint-language-server', '--stdio' },
+  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
+  root_markers = { '.eslintrc', '. eslintrc.js', '.eslintrc.json', 'package.json' },
+  capabilities = capabilities,
 }
-require('lspconfig')['pylsp'].setup {
-capabilities = capabilities
+
+vim.lsp.config.pylsp = {
+  cmd = { 'pylsp' },
+  filetypes = { 'python' },
+  root_markers = { 'pyproject.toml', 'setup.py', 'setup.cfg', 'requirements.txt', '. git' },
+  capabilities = capabilities,
 }
-require('lspconfig')['ansiblels'].setup {
-capabilities = capabilities
+
+vim.lsp.config.ansiblels = {
+  cmd = { 'ansible-language-server', '--stdio' },
+  filetypes = { 'yaml. ansible' },
+  root_markers = { 'ansible.cfg', '. ansible-lint', '. git' },
+  capabilities = capabilities,
 }
+
+-- Enable all LSP servers
+vim.lsp. enable({ 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels' })
 
 -- Ansible detection
 vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
@@ -117,5 +159,13 @@ vim.lsp.config('vtsls', vtsls_config)
 vim.lsp.config('vue_ls', vue_ls_config)
 vim.lsp.enable({'vtsls', 'vue_ls'})
 
+-- Vue LSP
 local lspconfig = require('lspconfig')
-lspconfig.vtsls.setup(vtsls_config)
+vim.lsp.config.vtsls = vim.tbl_extend('force', vtsls_config, {
+  cmd = { 'vtsls', '--stdio' },
+  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
+  root_markers = { 'package.json', 'tsconfig.json', 'jsconfig.json', '.git' },
+})
+
+vim.lsp.enable('vtsls')
+
