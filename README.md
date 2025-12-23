@@ -68,6 +68,8 @@ apt install zsh zsh-antidote command-not-found xclip
 ```
 sudo apt install nix-setup-systemd
 sudo usermod -aG nix-users $(whoami)
+sudo mkdir -p /nix/var/nix/profiles/per-user/$(whoami)/channels
+sudo chown $(whoami):$(whoami) /nix/var/nix/profiles/per-user/$(whoami)
 # reboot now
 nix-channel --add https://nixos.org/channels/nixpkgs-unstable nixpkgs && \
 nix-channel --update
