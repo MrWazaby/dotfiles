@@ -13,7 +13,7 @@ else
 fi
 
 
-echo -e "\m==== Update Nix packages ===="
+echo -e "\n==== Update Nix packages ===="
 nix-channel --update && nix-env -u && nix-collect-garbage -d
 
 echo -e "\n==== Updating Firmware (fwupd) ===="
