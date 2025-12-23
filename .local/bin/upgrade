@@ -12,6 +12,10 @@ else
     echo "Flatpak is not installed. Skipping Flatpak update."
 fi
 
+
+echo -e "\m==== Update Nix packages ===="
+nix-channel --update && nix-env -u && nix-collect-garbage -d
+
 echo -e "\n==== Updating Firmware (fwupd) ===="
 if command -v fwupdmgr >/dev/null 2>&1; then
     sudo fwupdmgr refresh --force || true
