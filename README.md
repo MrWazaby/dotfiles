@@ -9,6 +9,49 @@ Install all the submodules:
 git submodule update --init --recursive
 ```
 
+## Setup firewall
+```
+sudo apt install ufw
+sudo ufw enable 
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+```
+
+## Setup Quad9 DNS
+```
+sudo apt install systemd-resolved
+sudo systemctl enable systemd-resolved
+sudo systemctl start systemd-resolved
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+```
+
+Create or edit the file `/etc/systemd/resolved.conf` and add the following lines:
+```
+[Resolve]
+DNS=DNS=9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net 2620:fe::fe#dns.quad9.net 2620:fe::9#dns.quad9.net
+DNSOverTLS=opportunistic
+FallbackDNS=
+```
+
+Then restart the service:
+```
+sudo systemctl restart systemd-resolved
+```
+
+Configure network manager to not override DNS settings by creating or editing the file `/etc/NetworkManager/NetworkManager.conf` and adding the following lines:
+```
+[main]
+dns=none
+systemd-resolved=false
+```
+
+Then restart the service:
+```
+sudo systemctl restart NetworkManager
+```
+
+Go to on.quad9.net and test if DNS is working correctly.
+
 ## Gnome configuration
 
 Install packages:
