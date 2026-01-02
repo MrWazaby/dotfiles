@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+swaymsg 'workspace 1; exec firefox'
+swaymsg 'workspace 10; exec flatpak run org.signal.Signal'

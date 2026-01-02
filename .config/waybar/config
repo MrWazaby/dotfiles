@@ -14,10 +14,10 @@
             "3": "",
             "4": "󰝚",
             "5": "󰟵",
-            "6": "",
+            "6": "",
             "7": "󰮍",
             "8": "",
-            "9": "",
+            "9": "󰛮",
             "10": " "
          },
      },
@@ -26,7 +26,7 @@
         "spacing": 10
     },
     "sway/window": {
-        "format": "  {}",
+        "format": "    {}",
         "escape": true,
         "interval": 5,
         "tooltip": false,
@@ -35,8 +35,8 @@
     "clock": {
         "timezone": "Europe/Paris",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": " {:%d/%m/%Y}",
-        "format": " {:%H:%M}"
+        "format-alt": "   {:%d/%m/%Y}",
+        "format": "   {:%H:%M}"
     },
     "backlight": {
         "device": "intel_backlight",
@@ -56,7 +56,7 @@
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
-        "format": "{icon} {volume}%",
+        "format": "{icon}   {volume}%",
         "format-muted": "",
         "format-icons": {
             "default": ["", "", " "]

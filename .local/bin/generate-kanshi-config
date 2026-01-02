@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+
+# Generate indentation
+ind() {
+    local level=${1:-2}
+    local symbol=${2:- }
+    local result=""
+    
+    if [ "$level" -gt 0 ]; then
+        for ((i=1; i<=level; i++)); do
+            result+="$symbol"
+        done
+    fi
+    
+    echo -n "$result"
+}
+
+# Generate a kanshi profile from current monitor configuration
+main() {
+    local profile="default"
+    local include=""
+    local exec_cmd=""
+    local config_file=""
+    local append=false
+    
+    # Parse arguments
+    while [[ $# -gt 0 ]]; do
+        case $1 in
+            --include)
+                include="$2"
+                shift 2
+                ;;
+            --exec)
+                exec_cmd="$2"
+                shift 2
+                ;;
+            --config)
+                append=true
+                if [[ -n "$2" && "$2" != --* ]]; then
+                    config_file="$2"
+                    shift 2
+                else
+                    shift 1
+                fi
+                ;;
+            -h|--help)
+                echo "Usage: $0 [PROFILE] [--include PATH] [--exec COMMAND] [--config FILE]"
+                echo ""
+                echo "Generate a kanshi profile from current monitor configuration"
+                echo ""
+                echo "Arguments:"
+                echo "  PROFILE          Profile name (default: 'default')"
+                echo ""
+                echo "Options:"
+                echo "  --include PATH   Make the profile include the path/glob"
+                echo "  --exec COMMAND   Add 'exec' command to the profile"
+                echo "  --config FILE    Append the profile to the specified config file"
+                echo "  -h, --help       Show this help message"
+                exit 0
+                ;;
+            *)
+                profile="$1"
+                shift
+                ;;
+        esac
+    done
+    
+    # Check if swaymsg is available
+    if ! command -v swaymsg &> /dev/null; then
+        echo "command 'swaymsg' not found!" >&2
+        return 1
+    fi
+    
+    # Check if jq is available
+    if ! command -v jq &> /dev/null; then
+        echo "command 'jq' not found!   Please install jq." >&2
+        return 1
+    fi
+    
+    # Use default config file if --config was specified without a path
+    if [ "$append" = true ] && [ -z "$config_file" ]; then
+        config_file="${XDG_CONFIG_HOME:-$HOME/.config}/kanshi/config"
+    fi
+    
+    # Check if config file exists when appending
+    if [ "$append" = true ]; then
+        if [ ! -f "$config_file" ]; then
+            # Create directory if it doesn't exist
+            mkdir -p "$(dirname "$config_file")"
+            touch "$config_file"
+        fi
+    fi
+    
+    local indent=0
+    local output_lines=()
+    
+    # Print include if provided
+    if [ -n "$include" ]; then
+        output_lines+=("include $include")
+    fi
+    
+    # Print profile header
+    output_lines+=("profile $profile {")
+    ((indent++))
+    
+    # Process each output from swaymsg
+    while IFS= read -r output; do
+        local name=$(echo "$output" | jq -r '.name')
+        local make=$(echo "$output" | jq -r '.make')
+        local model=$(echo "$output" | jq -r '.model')
+        local serial=$(echo "$output" | jq -r '.serial')
+        local active=$(echo "$output" | jq -r '.active')
+        local pos_x=$(echo "$output" | jq -r '.rect.x')
+        local pos_y=$(echo "$output" | jq -r '.rect.y')
+        local mode=$(echo "$output" | jq -r '"\(.current_mode.width)x\(.current_mode.height)"')
+        local transform=$(echo "$output" | jq -r '.transform // "normal"')
+        local scale=$(echo "$output" | jq -r '.scale // 1.0')
+        
+        # Output block
+        output_lines+=("$(ind $((indent * 2)))# alias: $name")
+
+        if [[ "$name" =~ ^eDP- ]]; then
+            output_one_line=("output $name")
+        else
+            output_one_line=("output \"$make $model $serial\"")
+        fi
+        
+        if [ "$active" = "true" ]; then
+            output_one_line+=" enable"
+        else
+            output_one_line+=" disable"
+        fi
+        
+        output_one_line+=" position ${pos_x},${pos_y}"
+        output_one_line+=" mode ${mode}"
+        
+        if [ "$transform" != "normal" ]; then
+            output_one_line+=" transform $transform"
+        fi
+        
+        if [ "$scale" != "1.0" ] && [ "$scale" != "1" ]; then
+            output_one_line+=" scale $scale"
+        fi
+
+        output_lines+=("$(ind $((indent * 2)))$output_one_line")
+    done < <(swaymsg -t get_outputs | jq -c '.[]|select(.active==true)')
+    
+    # Add exec command if provided
+    if [ -n "$exec_cmd" ]; then
+        output_lines+=("$(ind $((indent * 2)))exec $exec_cmd")
+    fi
+    
+    ((indent--))
+    output_lines+=("}")
+    
+    # Output to file or stdout
+    if [ "$append" = true ]; then
+        # Add a blank line before appending if file is not empty
+        if [ -s "$config_file" ]; then
+            echo "" >> "$config_file"
+        fi
+        
+        printf '%s\n' "${output_lines[@]}" >> "$config_file"
+        echo "Profile '$profile' appended to $config_file"
+    else
+        printf '%s\n' "${output_lines[@]}"
+    fi
+}
+
+main "$@"

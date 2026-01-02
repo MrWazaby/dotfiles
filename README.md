@@ -93,7 +93,7 @@ Enable the dark theme from Appearance to use the theme
 
 Install packages :
 ```
-sudo apt install sway wlsunset dunst wofi swaylock grimshot waybar brightnessctl wdisplays wl-clipboard fzf
+sudo apt install sway wlsunset dunst wofi swaylock grimshot waybar brightnessctl wdisplays wl-clipboard fzf kanshi
 ```
 
 Fix gnome buttons :
