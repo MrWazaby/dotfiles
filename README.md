@@ -93,7 +93,7 @@ Enable the dark theme from Appearance to use the theme
 
 Install packages :
 ```
-sudo apt install sway wlsunset dunst wofi swaylock grimshot waybar brightnessctl wdisplays wl-clipboard fzf kanshi
+sudo apt install sway wlsunset dunst wofi swaylock grimshot waybar brightnessctl wdisplays wl-clipboard fzf kanshi pavucontrol
 ```
 
 Fix gnome buttons :
@@ -104,7 +104,7 @@ gsettings set org.gnome.desktop.wm.preferences button-layout ""
 ## Zsh configuration
 Install packages: 
 ```
-apt install zsh zsh-antidote command-not-found xclip
+sudo apt install zsh zsh-antidote command-not-found xclip
 ```
 
 ## Nixpkgs configuration
