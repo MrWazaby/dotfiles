@@ -57,3 +57,13 @@ vim.keymap.set('n', '<leader>ad', ':Copilot disable<CR>', opts)
 vim.keymap.set('n', '<leader>ap', ':CodeCompanionActions<CR>', opts)
 vim.keymap.set('n', '<leader>ac', ':CodeCompanionChat<CR>', opts)
 vim.keymap.set('v', '<leader>ap', ':CodeCompanionActions<CR>', opts)
+
+-- Disable Ctrl+Up and Ctrl+Down in Vimwiki
+ vim.api.nvim_create_autocmd("FileType", {
+   pattern = "vimwiki",
+   callback = function()
+     local opts = { buffer = true, nowait = true }
+     vim.keymap.del("n", "<C-Up>", opts)
+     vim.keymap.del("n", "<C-Down>", opts)
+   end,
+ })

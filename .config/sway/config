@@ -189,6 +189,8 @@ exec nm-applet --indicator
 exec blueman-applet
 exec xrdb -merge ~/.Xresources
 exec kanshi
+exec --no-startup-id export PIPEWIRE_REMOTE="${XDG_RUNTIME_DIR}/pipewire-0"
+exec --no-startup-id export PIPEWIRE_DEBUG=0
 
 # Apps shortcuts 
 bindsym $mod+d exec wdisplays
@@ -223,3 +225,11 @@ input * {
     xkb_model "pc"
     xkb_rules "evdev"
 }
+
+# auto lock/suspend
+exec_always swayidle -w \
+    timeout 300 'swaylock -f -c 303446' \
+    timeout 1200 'systemctl suspend' \
+    before-sleep 'swaymsg "output * dpms off"' \
+    after-resume  'swaymsg "output * dpms on"' \
+    before-sleep 'swaylock -f -c 303446' 

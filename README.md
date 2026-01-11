@@ -91,9 +91,10 @@ Enable the dark theme from Appearance to use the theme
 
 ## Sway configuration
 
-Install packages :
+Install packages and enable services:
 ```
-sudo apt install sway wlsunset dunst wofi swaylock grimshot waybar brightnessctl wdisplays wl-clipboard fzf kanshi pavucontrol
+sudo apt install sway wlsunset dunst wofi swaylock grimshot waybar brightnessctl wdisplays wl-clipboard fzf kanshi pavucontrol xdg-desktop-portal-wlr swayidle
+systemctl --user enable --now xdg-desktop-portal-wlr.service
 ```
 
 Fix gnome buttons :
