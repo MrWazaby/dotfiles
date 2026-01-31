@@ -18,4 +18,4 @@ ohmyzsh/ohmyzsh path:plugins/ssh-agent
 gko/ssh-connect
 
 # K8S
-superbrothers/zsh-kubectl-prompt
+jonmosco/kube-ps1

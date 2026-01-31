@@ -31,6 +31,7 @@ alias gc='cz c'
 alias ls='ls --color'
 alias ll='ls -la'
 alias v='nvim'
+alias k='kubectl'
 
 # History configuration
 HISTFILE=~/.zsh_history
@@ -68,3 +69,7 @@ fi
 if [ -f "$HOME/.zshrc.local" ]; then
   source "$HOME/.zshrc.local"
 fi
+
+# k8s configuration 
+RPROMPT='$(git_super_status)$(kube_ps1)'
+KUBE_PS1_HIDE_IF_NOCONTEXT=true

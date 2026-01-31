@@ -52,8 +52,6 @@ vim.keymap.set('n', '<leader>gr', ':Gitsigns reset_hunk<CR>', opts)
 vim.keymap.set('n', '<leader>gd', ':Gitsigns preview_hunk_inline<CR>', opts)
 vim.keymap.set('n', '<leader>gb', ':Gitsigns blame_line<CR>', opts)
 -- AI
-vim.keymap.set('n', '<leader>ae', ':Copilot enable<CR>', opts)
-vim.keymap.set('n', '<leader>ad', ':Copilot disable<CR>', opts)
 vim.keymap.set('n', '<leader>ap', ':CodeCompanionActions<CR>', opts)
 vim.keymap.set('n', '<leader>ac', ':CodeCompanionChat<CR>', opts)
 vim.keymap.set('v', '<leader>ap', ':CodeCompanionActions<CR>', opts)
