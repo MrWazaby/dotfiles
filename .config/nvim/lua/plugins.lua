@@ -30,6 +30,7 @@ Plug('nvim-treesitter/nvim-treesitter', { ['do'] = ':TSUpdate' })
 Plug('NMAC427/guess-indent.nvim')
 Plug('numToStr/Comment.nvim')
 Plug('vimwiki/vimwiki')
+Plug('nvim-mini/mini.nvim')
 
 -- Computer specific plugins 
 Plug('catppuccin/nvim', { ['as'] = 'catppuccin' })

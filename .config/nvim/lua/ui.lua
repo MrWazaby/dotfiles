@@ -31,10 +31,15 @@ require("guess-indent").setup{
     }
 }
 
+-- Ident Blank Lines
+ require("ibl").setup()
+ require('mini.indentscope').setup({
+   symbol = '▎',
+ })
+
 -- Others
 require('gitsigns').setup()
 require('nvim-autopairs').setup()
 require('bufferline').setup{}
-require("ibl").setup()
 require('Comment').setup()
 require('codecompanion').setup()
