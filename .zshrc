@@ -73,3 +73,6 @@ fi
 # k8s configuration 
 RPROMPT='$(git_super_status)$(kube_ps1)'
 KUBE_PS1_HIDE_IF_NOCONTEXT=true
+
+# Enable comments
+setopt interactive_comments

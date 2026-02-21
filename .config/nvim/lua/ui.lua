@@ -42,4 +42,3 @@ require('gitsigns').setup()
 require('nvim-autopairs').setup()
 require('bufferline').setup{}
 require('Comment').setup()
-require('codecompanion').setup()
