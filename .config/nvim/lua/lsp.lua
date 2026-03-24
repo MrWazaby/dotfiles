@@ -11,7 +11,7 @@ require('mason').setup({
 
 require('mason-lspconfig').setup({
     -- A list of servers to automatically install if they're not already installed
-    ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', "vtsls", "vue_ls" },
+    ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', "vtsls", "vue_ls", "gopls"},
 })
 
 require('nvim-treesitter').setup {
@@ -19,7 +19,7 @@ require('nvim-treesitter').setup {
   install_dir = vim.fn.stdpath('data') .. '/site'
 }
 
-require('nvim-treesitter').install { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue", "terraform"}
+require('nvim-treesitter').install { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue", "terraform", "go", "jinja"}
 
 -- Generic configuration for LSP servers
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
@@ -82,46 +82,70 @@ vim.lsp.config.pylsp = {
   capabilities = capabilities,
 }
 
+-- Jinja & Ansible
+vim.filetype.add({
+  extension = {
+    jinja  = "jinja",
+    jinja2 = "jinja",
+    j2     = "jinja",
+  },
+})
+
 vim.lsp.config.ansiblels = {
-  cmd = { 'ansible-language-server', '--stdio' },
-  filetypes = { 'yaml. ansible' },
-  root_markers = { 'ansible.cfg', '. ansible-lint', '. git' },
+  cmd = { "ansible-language-server", "--stdio" },
+  filetypes = { "yaml" },
+  root_markers = { "ansible.cfg", ".ansible-lint", ".git" }, -- fixed typos/spaces
   capabilities = capabilities,
 }
 
--- Enable all LSP servers
-vim.lsp. enable({ 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels' })
-
--- Ansible detection
-vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
-  pattern = "*/playbooks/*.yml",
-  command = "setlocal ft=yaml.ansible"
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+  pattern = {
+    "*/playbooks/*.yml",
+    "*/playbooks/*.yaml",
+    "*/tasks/*.yml",
+    "*/tasks/*.yaml",
+    "*/roles/*/handlers/*.yml",
+    "*/roles/*/handlers/*.yaml",
+  },
+  callback = function()
+    vim.bo.filetype = "yaml"
+    vim.b.ansible = true
+  end,
 })
 
-vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
-  pattern = "*/playbooks/*.yaml",
-  command = "setlocal ft=yaml.ansible"
-})
+-- Go configuration
+vim.lsp.config.gopls = {
+  cmd = { "gopls" },
+  filetypes = { "go", "gomod", "gowork", "gotmpl" },
+  root_markers = { "go.work", "go.mod", ".git" },
+  capabilities = capabilities,
+  settings = {
+    gopls = {
+      gofumpt = true,
+      usePlaceholders = true,
+      completeUnimported = true,
 
-vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
-  pattern = "*/tasks/*.yml",
-  command = "setlocal ft=yaml.ansible"
-})
+      analyses = {
+        unusedparams = true,
+        nilness = true,
+        unusedwrite = true,
+        shadow = true,
+      },
 
-vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
-  pattern = "*/tasks/*.yaml",
-  command = "setlocal ft=yaml.ansible"
-})
+      staticcheck = true,
 
-vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
-  pattern = "*/roles/*/handlers/*.yml",
-  command = "setlocal ft=yaml.ansible"
-})
-
-vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
-  pattern = "*/roles/*/handlers/*.yaml",
-  command = "setlocal ft=yaml.ansible"
-})
+      hints = {
+        assignVariableTypes = true,
+        compositeLiteralFields = true,
+        compositeLiteralTypes = true,
+        constantValues = true,
+        functionTypeParameters = true,
+        parameterNames = true,
+        rangeVariableTypes = true,
+      },
+    },
+  },
+}
 
 -- VueJS configuration
 local vue_language_server_path = vim.fn.expand '$MASON/packages' .. '/vue-language-server' .. '/node_modules/@vue/language-server'

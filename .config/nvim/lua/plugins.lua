@@ -31,6 +31,7 @@ Plug('NMAC427/guess-indent.nvim')
 Plug('numToStr/Comment.nvim')
 Plug('vimwiki/vimwiki')
 Plug('nvim-mini/mini.nvim')
+Plug('rachartier/tiny-inline-diagnostic.nvim')
 
 -- Computer specific plugins 
 Plug('catppuccin/nvim', { ['as'] = 'catppuccin' })

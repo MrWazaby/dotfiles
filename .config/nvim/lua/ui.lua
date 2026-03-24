@@ -37,6 +37,10 @@ require("guess-indent").setup{
    symbol = '▎',
  })
 
+-- tiny-inline-diagnostic
+require("tiny-inline-diagnostic").setup()
+vim.diagnostic.config({ virtual_text = false }) -- Disable Neovim's default virtual text diagnostics
+
 -- Others
 require('gitsigns').setup()
 require('nvim-autopairs').setup()
