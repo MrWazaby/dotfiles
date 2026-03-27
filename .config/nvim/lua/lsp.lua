@@ -108,8 +108,8 @@ vim.filetype.add({
 
 vim.lsp.config.ansiblels = {
   cmd = { "ansible-language-server", "--stdio" },
-  filetypes = { "ansible_yaml" }, -- use a dummy type to prevent global YAML attachment
-  root_markers = { "ansible.cfg", ".ansible-lint", ".git" },
+  filetypes = { "yaml.ansible" }, -- use a dummy type to prevent global YAML attachment
+  root_markers = { "ansible.cfg", ".ansible-lint" },
   capabilities = capabilities,
 }
 
@@ -123,11 +123,30 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     "*/roles/*/handlers/*.yaml",
   },
   callback = function()
-    vim.bo.filetype = "yaml"
+    vim.bo.filetype = "yaml.ansible"
     vim.b.ansible = true
-    -- manually attach ansiblels for these files
-    local lspconfig = require('lspconfig')
-    lspconfig.ansiblels.manager.try_add()
+  end,
+})
+
+-- For root-level playbooks: check if ansible.cfg or .ansible-lint exists nearby
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+  pattern = { "*.yml", "*.yaml" },
+  callback = function()
+    -- Skip if already detected as ansible
+    if vim.bo.filetype == "yaml.ansible" then
+      return
+    end
+
+    -- Only promote to yaml.ansible if an Ansible marker exists in the project
+    local markers = { "ansible.cfg", ".ansible-lint" }
+    local found = vim.fs.find(markers, {
+      upward = true,
+      path = vim.fs.dirname(vim.api.nvim_buf_get_name(0)),
+    })
+
+    if #found > 0 then
+      vim.bo.filetype = "yaml.ansible"
+    end
   end,
 })
 
