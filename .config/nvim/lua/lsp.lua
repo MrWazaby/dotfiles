@@ -11,7 +11,7 @@ require('mason').setup({
 
 require('mason-lspconfig').setup({
     -- A list of servers to automatically install if they're not already installed
-    ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', "vtsls", "vue_ls", "gopls"},
+    ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', "vtsls", "vue_ls", "gopls", "yamlls"},
 })
 
 require('nvim-treesitter').setup {
@@ -82,6 +82,21 @@ vim.lsp.config.pylsp = {
   capabilities = capabilities,
 }
 
+vim.lsp.config.yamlls = {
+  cmd = { "yaml-language-server", "--stdio" },
+  filetypes = { "yaml", "yaml.docker-compose" },
+  root_markers = { ".git" },
+  capabilities = capabilities,
+  settings = {
+    yaml = {
+      validate = true,
+      format = { enable = true },
+      schemaStore = { enable = true },
+      -- keep it attached to all YAML; we'll use ansiblels only where you manually attach it
+    },
+  },
+}
+
 -- Jinja & Ansible
 vim.filetype.add({
   extension = {
@@ -93,8 +108,8 @@ vim.filetype.add({
 
 vim.lsp.config.ansiblels = {
   cmd = { "ansible-language-server", "--stdio" },
-  filetypes = { "yaml" },
-  root_markers = { "ansible.cfg", ".ansible-lint", ".git" }, -- fixed typos/spaces
+  filetypes = { "ansible_yaml" }, -- use a dummy type to prevent global YAML attachment
+  root_markers = { "ansible.cfg", ".ansible-lint", ".git" },
   capabilities = capabilities,
 }
 
@@ -110,6 +125,9 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   callback = function()
     vim.bo.filetype = "yaml"
     vim.b.ansible = true
+    -- manually attach ansiblels for these files
+    local lspconfig = require('lspconfig')
+    lspconfig.ansiblels.manager.try_add()
   end,
 })
 
