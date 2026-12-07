@@ -11,7 +11,7 @@ require('mason').setup({
 
 require('mason-lspconfig').setup({
     -- A list of servers to automatically install if they're not already installed
-    ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', "vtsls", "vue_ls", "gopls", "yamlls"},
+    ensure_installed = { 'bashls', 'lua_ls', 'terraformls', 'html', 'cssls', 'eslint', 'pylsp', 'ansiblels', "vtsls", "vue_ls", "gopls", "yamlls", "helm_ls" },
 })
 
 require('nvim-treesitter').setup {
@@ -19,7 +19,7 @@ require('nvim-treesitter').setup {
   install_dir = vim.fn.stdpath('data') .. '/site'
 }
 
-require('nvim-treesitter').install { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue", "terraform", "go", "jinja"}
+require('nvim-treesitter').install { "bash", "lua", "json", "yaml", "html", "css", "javascript", "typescript", "python", "vue", "terraform", "go", "jinja", "helm", "gotmpl" }
 
 -- Generic configuration for LSP servers
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
@@ -32,7 +32,7 @@ vim.lsp.config.bashls = {
   capabilities = capabilities,
 }
 
-vim.lsp.config. lua_ls = {
+vim.lsp.config.lua_ls = {
   cmd = { 'lua-language-server' },
   filetypes = { 'lua' },
   root_markers = { '. git', '. luarc.json', '.luacheckrc' },
@@ -47,7 +47,7 @@ vim.lsp.config. lua_ls = {
   },
 }
 
-vim.lsp.config. terraformls = {
+vim.lsp.config.terraformls = {
   cmd = { 'terraform-ls', 'serve' },
   filetypes = { 'terraform', 'tf' },
   root_markers = { '. terraform', '. git' },
@@ -221,7 +221,6 @@ vim.lsp.config('vue_ls', vue_ls_config)
 vim.lsp.enable({'vtsls', 'vue_ls'})
 
 -- Vue LSP
-local lspconfig = require('lspconfig')
 vim.lsp.config.vtsls = vim.tbl_extend('force', vtsls_config, {
   cmd = { 'vtsls', '--stdio' },
   filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },

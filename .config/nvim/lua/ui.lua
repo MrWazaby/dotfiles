@@ -38,7 +38,9 @@ require("guess-indent").setup{
  })
 
 -- tiny-inline-diagnostic
-require("tiny-inline-diagnostic").setup()
+require("tiny-inline-diagnostic").setup({
+    preset = "classic",
+})
 vim.diagnostic.config({ virtual_text = false }) -- Disable Neovim's default virtual text diagnostics
 
 -- Others

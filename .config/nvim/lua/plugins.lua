@@ -32,6 +32,7 @@ Plug('numToStr/Comment.nvim')
 Plug('vimwiki/vimwiki')
 Plug('nvim-mini/mini.nvim')
 Plug('rachartier/tiny-inline-diagnostic.nvim')
+Plug('towolf/vim-helm')
 
 -- Computer specific plugins 
 Plug('catppuccin/nvim', { ['as'] = 'catppuccin' })
